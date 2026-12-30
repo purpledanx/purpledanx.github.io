@@ -275,7 +275,7 @@ for (const node of document.querySelectorAll('[data-rise], [data-words], [data-h
 }
 const title = layers.get(document.querySelector('[data-hero-text]'));
 const heroHeading = document.querySelector('.hero-title h1');
-const heroPhrases = [['Website.', 'Games.'], ['Roblox.', 'Systems.'], ['Luau.', 'Audio.']];
+const heroPhrases = [['Roblox', 'systems'], ['Game', 'audio'], ['Wiki', 'templates']];
 let heroVisible = true, phraseIndex = 0, rollStep = 0, rollTimer = 0, rollAnimations = [];
 
 function makeHeroPhrase(words) {
