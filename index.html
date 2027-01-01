@@ -4,12 +4,12 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <meta name="theme-color" content="#000000" />
-  <title>purpledan | Roblox developer</title>
-  <meta name="description" content="Roblox systems, audio experiments, and websites by purpledan." />
+  <title>purpledan | Developer portfolio</title>
+  <meta name="description" content="Selected projects and experiments by Dan, a freelance developer." />
   <link rel="canonical" href="https://purpledanx.github.io/" />
   <meta property="og:type" content="website" />
-  <meta property="og:title" content="purpledan | Roblox developer" />
-  <meta property="og:description" content="Roblox systems, audio experiments, and websites by purpledan." />
+  <meta property="og:title" content="purpledan | Developer portfolio" />
+  <meta property="og:description" content="Selected projects and experiments by Dan, a freelance developer." />
   <meta property="og:url" content="https://purpledanx.github.io/" />
   <meta property="og:image" content="https://purpledanx.github.io/assets/images/hero-render.png" />
   <meta property="og:image:alt" content="purpledan's Roblox avatar render" />
@@ -55,36 +55,44 @@
     <header class="hero" data-scene="0">
       <div class="hero-content wrap">
         <div class="hero-title" data-hero-text>
-          <h1 aria-label="Roblox systems"><span class="mask"><span>Roblox</span></span> <span class="mask"><span><em>systems</em></span></span></h1>
-          <p>I build player controls, game audio, and websites.</p>
+          <h1><span class="mask"><span>purpledan</span></span></h1>
+          <p>Freelance developer</p>
         </div>
         <a class="hero-work-link" href="#projects" aria-label="View projects">
-          <svg viewBox="0 0 100 100" aria-hidden="true"><defs><path id="scroll-circle" d="M50,12 a38,38 0 1,1 -.01,0" /></defs><text><textPath href="#scroll-circle" textLength="238">VIEW PROJECTS · ROBLOX + WEB · </textPath></text><path class="scroll-arrow" d="M50 34v32m-11-11 11 11 11-11" /></svg>
+          <svg viewBox="0 0 100 100" aria-hidden="true"><defs><path id="scroll-circle" d="M50,12 a38,38 0 1,1 -.01,0" /></defs><text><textPath href="#scroll-circle" textLength="238">VIEW PROJECTS · PURPLEDAN · </textPath></text><path class="scroll-arrow" d="M50 34v32m-11-11 11 11 11-11" /></svg>
         </a>
       </div>
     </header>
     <section id="about" class="profile wrap" aria-labelledby="about-heading" data-scene="1">
       <div class="manifesto">
         <h2 id="about-heading" data-rise>About me</h2>
-        <p data-words>I'm a freelance developer with six years of coding experience, including four years working with Luau.</p>
+        <div class="profile-copy">
+          <p class="profile-lead" data-words>I've been coding for six years and working with Luau for four.</p>
+          <p class="section-summary" data-rise>I build my own projects alongside freelance work. This site is where I share them.</p>
+        </div>
         <figure class="profile-portrait" data-rise><img src="assets/images/hero-render.png" width="1774" height="887" alt="My Roblox avatar wearing dark glasses" decoding="async" /></figure>
       </div>
-      <div class="disciplines">
-        <a href="work.html?category=roblox" data-rise>
-          <h3>Roblox Systems</h3>
-          <p>I have four years of experience with Luau, from player controls to the server code behind them.</p>
-          <span aria-hidden="true">↗</span>
-        </a>
-        <a href="work.html?category=web" data-rise>
-          <h3>Web Engineering</h3>
-          <p>I built MediaWiki templates for Exodo so contributors can add new characters and items without editing the page layout.</p>
-          <span aria-hidden="true">↗</span>
-        </a>
-      </div>
+      <ul class="disciplines" aria-label="Technical skills">
+        <li class="discipline discipline--luau" data-rise>
+          <h3>Luau</h3>
+          <p>Roblox player controls and server-side systems.</p>
+        </li>
+        <li class="discipline discipline--web" data-rise>
+          <h3>HTML, JavaScript &amp; CSS</h3>
+          <p>Page layouts, interactive features, and reusable templates.</p>
+        </li>
+        <li class="discipline discipline--python" data-rise>
+          <h3>Python</h3>
+          <p>Scripting and automation.</p>
+        </li>
+      </ul>
     </section>
     <section id="projects" class="work-index wrap" aria-labelledby="work-heading" data-scene="2">
       <div class="section-heading">
-        <h2 id="work-heading" data-rise>Selected work</h2>
+        <div>
+          <h2 id="work-heading" data-rise>Selected work</h2>
+          <p class="section-summary" data-rise>Open a project to watch the demo and see how it works.</p>
+        </div>
         <div class="work-filters" role="group" aria-label="Filter projects" data-rise hidden>
           <button type="button" data-filter="all" aria-pressed="true">All</button>
           <button type="button" data-filter="roblox" aria-pressed="false">Roblox Systems</button>

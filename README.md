@@ -5,6 +5,7 @@ This static site showcases three Roblox and web projects. Serve the repository r
 ## Layout and content
 
 - `index.html` contains the intro, About, selected work and contact sections. The circular work link jumps directly to the projects. `work.html` has the full index. Both pages link directly to the case studies in `projects/` and support `?category=roblox` and `?category=web`.
+- The About section lists technical skills as non-link cards. Each transparent card recolors the animated backdrop in place, with stronger saturation on hover.
 - `style.css` sets the typography, navigation, project pages and footer. `portfolio.css` styles the opening, hero, work lists, project drawer and contact section. Inter and Albert Sans are local.
 - `script.js` handles filtering, case studies, copying contact details and video galleries. Project links open a native dialog when supported. Each dialog includes the demo, a technical summary, the live project and a link to the full page.
 - The work lists, next-project links and project share cards use the original `assets/images/*-preview.png` screenshots. Each image has its own HTML width and height (currently 1200 × 630). CSS scales the width and lets the height follow the original proportions.
@@ -15,6 +16,8 @@ To add a project, copy `projects/_template.html`, update both lists and add an e
 ## Motion and builds
 
 The homepage shows a percentage while fonts and the first images load, then plays the greeting and headline reveal over 3.2 seconds. The timing comes from the `.opening` properties in `portfolio.css`. Scrolling stays locked until the headline settles. Press Escape or use the keyboard's Skip intro button to leave early.
+
+The `purpledan` headline stays fixed after the reveal. The headline and subtitle fade together as you scroll down into About and Selected work, without moving against the scroll.
 
 Refreshing returns to the top of the current page, clears the section fragment and keeps the selected work filter. A homepage refresh replays the opening unless reduced motion is enabled. Direct section links and Back or Forward navigation bypass the opening and retain normal browser positioning.
 

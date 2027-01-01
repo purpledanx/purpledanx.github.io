@@ -1,5 +1,7 @@
 # Project handoff
 
+The home hero shows `purpledan` and a static role. They fade out together into About and Selected work, which have short introductions in the normal scroll order. About lists Luau, HTML/JavaScript/CSS, and Python as non-link cards. The transparent cards brighten the actual animated backdrop in green, magenta, and blue. Card lettering has a soft shadow instead of an outline. Chromium confirmed brighter card pixels at 390 and 1440 px, unchanged pixels outside the cards, and isolated hover during animation. Safari and physical phone checks remain open.
+
 The greeting and hero reveal now take 3.2 seconds after the percentage loader. About, headings and captions brighten more gradually with scroll. Refresh starts at the top of the current page, clearing the section fragment while keeping the work filter. Direct links, history navigation, skip and reduced motion still work. About precedes the staggered gallery. The original 1200 × 630 screenshots, Admin Command Line credit, three demos and 11 chapters remain intact.
 
 Project tools include frontend-design, Impeccable, UI/UX Pro Max, Vercel guidelines, Playwright MCP with isolated Chromium and Context7. Figma and the official Obsidian plugin were already installed. The tool configuration is local and ignored by Git.

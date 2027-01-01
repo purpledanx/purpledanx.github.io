@@ -49,7 +49,6 @@ function prepareOpening() {
     if (opening) {
       opening = false;
       sync();
-      scheduleHeroRoll();
     }
   }
   if (!opening) return finish();
@@ -253,7 +252,7 @@ const atmosphere = createAtmosphere(surface, firstScene);
 const scenes = [...document.querySelectorAll('[data-scene]')].map(node => ({node, stage: +node.dataset.scene, top: 0}));
 const layers = new Map();
 
-const blockReveal = '.project-link, .disciplines a, .profile-portrait, .gallery, .project-details > *, .project-next, .contact-actions';
+const blockReveal = '.project-link, .discipline, .profile-portrait, .gallery, .project-details > *, .project-next, .contact-actions';
 
 for (const node of document.querySelectorAll('[data-rise], [data-words], [data-hero-text]')) {
   const layer = {node, visible: true, top: 0, height: 0, last: -1};
@@ -274,95 +273,6 @@ for (const node of document.querySelectorAll('[data-rise], [data-words], [data-h
   layers.set(node, layer);
 }
 const title = layers.get(document.querySelector('[data-hero-text]'));
-const heroHeading = document.querySelector('.hero-title h1');
-const heroPhrases = [['Roblox', 'systems'], ['Game', 'audio'], ['Wiki', 'templates']];
-let heroVisible = true, phraseIndex = 0, rollStep = 0, rollTimer = 0, rollAnimations = [];
-
-function makeHeroPhrase(words) {
-  const phrase = document.createElement('span');
-  phrase.className = 'hero-phrase';
-  words.forEach((word, index) => {
-    const mask = document.createElement('span');
-    mask.className = 'mask';
-    const inner = document.createElement('span');
-    if (index === 1) {
-      const em = document.createElement('em');
-      em.textContent = word;
-      inner.append(em);
-    } else inner.textContent = word;
-    mask.append(inner);
-    phrase.append(mask);
-  });
-  return phrase;
-}
-
-function stopHeroRoll(reset = false) {
-  clearTimeout(rollTimer);
-  rollTimer = 0;
-  for (const animation of rollAnimations) animation.cancel();
-  rollAnimations = [];
-  if (!heroHeading) return;
-  const roll = heroHeading.querySelector('.hero-roll');
-  if (reset) {
-    phraseIndex = 0;
-    rollStep = 0;
-    if (roll) {
-      const [first, second] = makeHeroPhrase(heroPhrases[0]).children;
-      heroHeading.replaceChildren(first, ' ', second);
-    }
-  } else if (roll) {
-    const phrases = roll.querySelectorAll('.hero-phrase');
-    if (phrases.length > 1) {
-      phrases[0].remove();
-      phraseIndex = (phraseIndex + 1) % heroPhrases.length;
-      rollStep++;
-    }
-  }
-}
-
-function scheduleHeroRoll() {
-  if (!heroHeading || opening || paused || reduceMotion || !heroVisible || rollTimer) return;
-  rollTimer = setTimeout(() => {
-    rollTimer = 0;
-    if (opening || paused || reduceMotion || !heroVisible) return;
-    let roll = heroHeading.querySelector('.hero-roll');
-    if (!roll) {
-      roll = document.createElement('span');
-      roll.className = 'hero-roll';
-      const current = document.createElement('span');
-      current.className = 'hero-phrase';
-      current.append(...heroHeading.querySelectorAll(':scope > .mask'));
-      roll.append(current);
-      heroHeading.replaceChildren(roll);
-    }
-    const outgoing = roll.querySelector('.hero-phrase');
-    const nextIndex = (phraseIndex + 1) % heroPhrases.length;
-    const incoming = makeHeroPhrase(heroPhrases[nextIndex]);
-    roll.append(incoming);
-    const dir = rollStep % 2 === 0 ? 1 : -1;
-    const timing = {duration: 920, easing: 'cubic-bezier(.19, 1, .22, 1)', fill: 'both'};
-    const outSpans = [...outgoing.querySelectorAll('.mask > span')];
-    const inSpans = [...incoming.querySelectorAll('.mask > span')];
-    rollAnimations = [
-      ...outSpans.map((span, index) => span.animate(
-        [{transform: 'translate3d(0,0,0)'}, {transform: `translate3d(0,${dir * 112}%,0)`}],
-        {...timing, delay: index * 130}
-      )),
-      ...inSpans.map((span, index) => span.animate(
-        [{transform: `translate3d(0,${-dir * 112}%,0)`}, {transform: 'translate3d(0,0,0)'}],
-        {...timing, delay: index * 130 + 40}
-      ))
-    ];
-    Promise.all(rollAnimations.map(animation => animation.finished)).then(() => {
-      outgoing.remove();
-      for (const animation of rollAnimations) animation.cancel();
-      rollAnimations = [];
-      phraseIndex = nextIndex;
-      rollStep++;
-      scheduleHeroRoll();
-    }, () => {});
-  }, 3200);
-}
 
 function documentTop(node) {
   let y = 0;
@@ -382,7 +292,6 @@ function textPosition(node, amount, distance, dim) {
   node.classList.toggle('moving-text', moving);
   node.style.transform = offset ? translate(0, offset) : '';
   node.style.opacity = amount < 1 ? String(1 - (1 - amount) * dim) : '';
-  return offset;
 }
 
 let height, width, dirty = true, lastY = -1;
@@ -406,7 +315,7 @@ function updateLayer(layer, y) {
   const distance = y + height - top;
   const tail = Math.max(80, document.documentElement.scrollHeight - top - 16);
   const span = Math.min(430, height * .48, tail);
-  const progress = layer.hero ? 1 - clamp(y / (height * .72))
+  const progress = layer.hero ? 1 - clamp(y / Math.max(1, top))
     : words ? clamp((distance - .06 * height) / (.65 * height + .5 * layer.height))
     : clamp(distance / span);
   if (progress === layer.last) return;
@@ -418,7 +327,7 @@ function updateLayer(layer, y) {
       textPosition(words[i], ease(amount), 10, .65);
     }
   } else {
-    layer.offset = textPosition(node, ease(progress), layer.hero ? height * .095 : layer.travel, layer.hero ? .48 : layer.dim);
+    textPosition(node, ease(progress), layer.hero ? 0 : layer.travel, layer.hero ? 1 : layer.dim);
   }
   layer.last = progress;
 }
@@ -547,7 +456,7 @@ function tick(now) {
   updatePointer(dt, y);
   elapsed += dt * (1.05 + .25 * Math.cos(renderStage * 2.1));
   if (inView && atmosphere) {
-    const top = title ? (title.top + title.offset - y) / height : -1;
+    const top = title ? (title.top - y) / height : -1;
     const left = title ? title.left / width : -1;
     const right = title ? (title.left + title.width) / width : -1;
     atmosphere.draw(elapsed, renderStage, pointer.u, pointer.v, top, title ? top + title.height / height : -1, left, right);
@@ -562,12 +471,10 @@ function sync() {
   previous = undefined;
   leavePointer();
   if (paused) {
-    stopHeroRoll();
     scroller?.stop();
     return;
   }
   if (reduceMotion) {
-    stopHeroRoll(true);
     scroller?.destroy();
     scroller = null;
     resetLayers();
@@ -586,7 +493,6 @@ function sync() {
   }
   scroller?.start();
   dirty = true;
-  scheduleHeroRoll();
   frame = requestAnimationFrame(tick);
 }
 
@@ -602,11 +508,7 @@ const visibility = new IntersectionObserver(entries => {
   for (const {target, isIntersecting} of entries) {
     if (target === badge) badge.classList.toggle('offscreen', !isIntersecting);
     else if (target === surface) inView = isIntersecting;
-    else if (target === heroHeading) {
-      heroVisible = isIntersecting;
-      if (heroVisible) scheduleHeroRoll();
-      else stopHeroRoll();
-    } else {
+    else {
       const layer = layers.get(target);
       layer.visible = isIntersecting;
       if (isIntersecting) lastY = -1;
@@ -618,7 +520,6 @@ const visibility = new IntersectionObserver(entries => {
 function start() {
   reduceMotion = reduced.matches;
   for (const node of layers.keys()) visibility.observe(node);
-  if (heroHeading) visibility.observe(heroHeading);
   if (badge) visibility.observe(badge);
   if (surface) visibility.observe(surface);
   sizes.observe(document.body);
@@ -626,7 +527,6 @@ function start() {
 }
 function stop() {
   paused = true;
-  stopHeroRoll();
   cancelAnimationFrame(frame);
   leavePointer();
   scroller?.destroy();
